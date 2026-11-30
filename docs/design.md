@@ -2,7 +2,7 @@
 <!-- Copyright (C) 2026 Pau Aliagas <linuxnow@gmail.com> -->
 # rme-control: design
 
-Status: proposed, 2026-11-30. It needs the owner's answers to the questions in section 8 before the write half is built.
+Status: ruled, 2026-11-30. The owner answered every question in section 8 on 2026-11-30; the write half is built to those answers.
 The read half and the scaffold follow this text.
 
 ## 1. What it is
@@ -73,11 +73,18 @@ destinations as columns), the masters, and the clock and rate. The matrix is dra
 Built with meson. Shipped as an RPM (Fedora 44 and 45) and a deb (Debian trixie), from this repository's own release
 workflow, like the FreeREAC applications. The catalogues are English and Catalan first.
 
-## 8. Questions for the owner
+## 8. Questions for the owner (RULED 2026-11-30)
 
 1. **Scope of models.** Babyface Pro only (the one measured), or a list to measure first (UCX II, UFX+, 802, HDSPe)?
+   **RULED (owner, 2026-11-30):** Babyface Pro only. Each other model joins when it is measured, as its own declaration
+   file (section 3).
 2. **Coexistence with the console.** OpenMixer's console also writes the Babyface's matrix (its TotalMix takeover).
    When both run, does this application refuse to write while the console owns the card, or is it the console's
    replacement for that takeover (the console's issue says its own RME code is planned to retire)?
+   **RULED (owner, 2026-11-30):** the application refuses to write while the console owns the card. It still reads.
+   It is not the console's replacement for the takeover.
 3. **Flash state.** Should the application offer "store to the device" (if the driver exposes it), or only live values?
+   **RULED (owner, 2026-11-30):** offer "store to the device" if the driver exposes it, and only after it is measured on
+   the device. Until then, live values only.
 4. **Snapshots.** Save and load the whole matrix as a file, or leave that to the console's scenes?
+   **RULED (owner, 2026-11-30):** the application saves and loads whole-matrix files.
