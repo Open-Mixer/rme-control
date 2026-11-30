@@ -1,0 +1,27 @@
+Source: rme-control
+Section: sound
+Priority: optional
+Maintainer: Pau Aliagas <linuxnow@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson (>= 0.60),
+ pkgconf,
+ gettext,
+ desktop-file-utils,
+ appstream,
+ libglib2.0-dev (>= 2.76),
+ libjson-glib-dev,
+ libasound2-dev,
+ libgtk-4-dev (>= 4.10),
+ libadwaita-1-dev (>= 1.4)
+Standards-Version: 4.6.2
+Homepage: https://github.com/Open-Mixer/rme-control
+Rules-Requires-Root: no
+
+Package: rme-control
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Manage an RME audio interface
+ A GTK4 and libadwaita application that shows an RME audio interface's
+ internal mixer, its output masters, its sample rate and its clock source
+ through ALSA's control interface. Each supported model is a declaration
+ file; a card no declaration matches is listed and left alone.

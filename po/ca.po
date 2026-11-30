@@ -1,0 +1,40 @@
+# Catalan translation of rme-control.
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: rme-control 0.1.0\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "RME Control"
+msgstr "Control RME"
+
+msgid "Manage an RME audio interface: sample rate, clock, routing and levels"
+msgstr "Gestiona una interfície d'àudio RME: freqüència de mostreig, rellotge, encaminament i nivells"
+
+msgid "missing"
+msgstr "absent"
+
+msgid "Master"
+msgstr "Màster"
+
+msgid "This card is not supported: no model declaration matches it, so nothing is read from it."
+msgstr "Aquesta targeta no és compatible: cap declaració de model hi coincideix, així que no se'n llegeix res."
+
+msgid "Values as the driver reports them (dB). Read only."
+msgstr "Valors tal com els informa el controlador (dB). Només lectura."
+
+msgid "not supported"
+msgstr "no compatible"
+
+msgid "No sound cards"
+msgstr "Cap targeta de so"
+
+msgid "Cards"
+msgstr "Targetes"
+
+msgid "Choose a card"
+msgstr "Tria una targeta"

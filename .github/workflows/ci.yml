@@ -1,0 +1,59 @@
+name: ci
+
+# meson test on every push to main or devel and every pull request, on Fedora 44 and Debian trixie.
+# No test needs a sound card.
+
+on:
+  push:
+    branches: [main, devel]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fedora:
+    name: meson test, Fedora 44
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: fedora:44
+    steps:
+      - name: Install the build dependencies
+        run: |
+          dnf install -y -q --setopt=install_weak_deps=False \
+            git gcc meson ninja-build gettext desktop-file-utils appstream \
+            glib2-devel json-glib-devel alsa-lib-devel gtk4-devel libadwaita-devel
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: |
+          set -euo pipefail
+          meson setup build
+          meson compile -C build
+          meson test -C build --print-errorlogs
+
+  debian:
+    name: meson test, Debian trixie
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: debian:trixie
+    steps:
+      - name: Install the build dependencies
+        run: |
+          apt-get update -q
+          apt-get install -y -q --no-install-recommends \
+            git ca-certificates gcc meson ninja-build gettext desktop-file-utils appstream pkgconf \
+            libglib2.0-dev libjson-glib-dev libasound2-dev libgtk-4-dev libadwaita-1-dev
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: |
+          set -euo pipefail
+          meson setup build
+          meson compile -C build
+          meson test -C build --print-errorlogs
