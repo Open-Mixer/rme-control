@@ -17,10 +17,15 @@ no PipeWire, no OpenMixer library, no network.
 On Linux an RME interface is driven by an ALSA driver that publishes its controls as ALSA control elements. The
 Babyface Pro (USB, `snd-usb-audio` with its RME quirks) is the one model measured on the OpenMixer rig (2026-08-20):
 
-- the crosspoint matrix, one element per cell, named `<row>-<src>-<dst> Playback Volume`, linear, 32768 = unity;
+- the crosspoint matrix, one element per cell, named `<row>-<src>-<dst> Playback Volume`, linear, 32768 = unity
+  (0 dB), 65536 the ceiling (+6 dB); three input rows: `Mic` (AN1, AN2), `Line` (IN3, IN4, AS1, AS2, ADAT3 to ADAT8)
+  and `PCM` (the twelve host playback channels, each named by its output); twelve outputs (AN1, AN2, PH3, PH4, AS1, AS2,
+  ADAT3 to ADAT8);
 - the per-output masters, `Main-Out <dst>`, on the same scale;
 - the device keeps a TotalMix state in flash and applies it on its own at power-up. Whether the ALSA controls cover all
-  of it is not measured.
+  of it is not measured;
+- reading an element back returns what the driver holds. Whether that is the device's state or the driver's copy of
+  the last write is not measured, so the read half shows "as the driver reports" and never "as the device is".
 
 Every other fact (the sample-rate and clock-source elements, other models such as the Fireface UCX II, UFX+, 802 or
 the HDSPe cards under `snd-hdspm`) is **not measured** and is not assumed: a model is supported when its declaration
@@ -34,9 +39,9 @@ Each supported model is one JSON file in `data/models/`, installed to `$(datadir
 |---|---|
 | `model` | an id, e.g. `babyface-pro` |
 | `match` | how an ALSA card is recognised: its `driver` and a pattern over its card `id` or `name` |
-| `scale` | the cell codec: `{ "kind": "linear", "unity": 32768, "max": 65535 }` |
-| `sources`, `destinations` | the matrix's names, in the device's order |
-| `banks` | each bank of elements: `crosspoint` (element name pattern with `{row}`, `{src}`, `{dst}`) and `master` (`Main-Out {dst}`) |
+| `scale` | the cell codec: `{ "kind": "linear", "unity": 32768, "max": 65536 }` |
+| `rows`, `destinations` | the matrix: each input row (`Mic`, `Line`, `PCM`) with its sources, and the outputs, in the device's order |
+| `crosspoint`, `master` | the element name patterns: `{row}-{src}-{dst} Playback Volume` and `Main-Out {dst}` |
 | `clock`, `rate` | the element that names the clock source and the sample rate, when measured; absent means not offered |
 
 The application has no model-specific code. A second model is a second file. A card that no declaration matches is
