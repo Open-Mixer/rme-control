@@ -36,5 +36,8 @@ ldd "$bin" | grep -q 'libadwaita-1\.so' || fail "$bin does not link libadwaita"
 [ -s /usr/share/rme-control/models/babyface-pro.json ] || fail "the Babyface Pro declaration is not installed"
 desktop-file-validate /usr/share/applications/org.openmixer.RmeControl.desktop
 appstreamcli validate --no-net /usr/share/metainfo/org.openmixer.RmeControl.metainfo.xml
-ls /usr/share/man/man1/rme-control.1* >/dev/null || fail "the manual page is not installed"
+# the container images leave documentation out on install (dnf tsflags=nodocs, dpkg path-exclude): the package file's
+# own contents say whether it ships the manual page
+if command -v dnf >/dev/null 2>&1; then files=$(rpm -qlp "$@"); else files=$(dpkg-deb -c "$dir"/rme-control_*.deb); fi
+echo "$files" | grep -q '/usr/share/man/man1/rme-control\.1' || fail "the package ships no manual page"
 echo "package-check: ok"
