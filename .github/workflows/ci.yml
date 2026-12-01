@@ -1,6 +1,6 @@
 name: ci
 
-# meson test on every push to main or devel and every pull request, on Fedora 44 and Debian trixie.
+# meson test on every push to main or devel and every pull request, on Fedora 45 and Debian trixie.
 # No test needs a sound card.
 
 on:
@@ -18,11 +18,11 @@ concurrency:
 
 jobs:
   fedora:
-    name: meson test, Fedora 44
+    name: meson test, Fedora 45
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
-      image: fedora:44
+      image: fedora:45
     steps:
       - name: Install the build dependencies
         run: |
