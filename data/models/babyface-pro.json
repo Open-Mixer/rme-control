@@ -1,0 +1,14 @@
+{
+  "model": "babyface-pro",
+  "title": "RME Babyface Pro",
+  "match": { "driver": "USB-Audio", "name": "Babyface Pro" },
+  "scale": { "kind": "linear", "unity": 32768, "max": 65536 },
+  "destinations": ["AN1", "AN2", "PH3", "PH4", "AS1", "AS2", "ADAT3", "ADAT4", "ADAT5", "ADAT6", "ADAT7", "ADAT8"],
+  "rows": [
+    { "row": "Mic", "sources": ["AN1", "AN2"] },
+    { "row": "Line", "sources": ["IN3", "IN4", "AS1", "AS2", "ADAT3", "ADAT4", "ADAT5", "ADAT6", "ADAT7", "ADAT8"] },
+    { "row": "PCM", "sources": ["AN1", "AN2", "PH3", "PH4", "AS1", "AS2", "ADAT3", "ADAT4", "ADAT5", "ADAT6", "ADAT7", "ADAT8"] }
+  ],
+  "crosspoint": "{row}-{src}-{dst} Playback Volume",
+  "master": "Main-Out {dst}"
+}

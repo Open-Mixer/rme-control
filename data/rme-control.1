@@ -1,0 +1,19 @@
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.TH RME-CONTROL 1 "2026-11-30" "rme-control 0.1.0" "User Commands"
+.SH NAME
+rme-control \- manage an RME audio interface
+.SH SYNOPSIS
+.B rme-control
+.SH DESCRIPTION
+.B rme-control
+lists the sound cards ALSA knows, matches each to a model declaration, and shows a
+supported RME interface's mixer matrix and output masters in dB, as the driver reports them.
+A card no declaration matches is listed as not supported and nothing is read from it.
+.SH FILES
+.TP
+.I /usr/share/rme-control/models/*.json
+The model declarations: one file per supported model.
+.SH ENVIRONMENT
+.TP
+.B RME_CONTROL_MODELS_DIR
+Read the model declarations from this directory instead (for development and tests).

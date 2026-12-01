@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Pau Aliagas <linuxnow@gmail.com>
+
+i18n = import('i18n')
+
+desktop_file = i18n.merge_file(
+  input : 'org.openmixer.RmeControl.desktop.in',
+  output : 'org.openmixer.RmeControl.desktop',
+  type : 'desktop',
+  po_dir : '../po',
+  install : true,
+  install_dir : get_option('datadir') / 'applications')
+
+desktop_utils = find_program('desktop-file-validate', required : false)
+if desktop_utils.found()
+  test('desktop-file', desktop_utils, args : [desktop_file])
+endif
+
+metainfo_file = files('org.openmixer.RmeControl.metainfo.xml')
+install_data(metainfo_file, install_dir : get_option('datadir') / 'metainfo')
+appstream_util = find_program('appstreamcli', required : false)
+if appstream_util.found()
+  test('metainfo-validate', appstream_util, args : ['validate', '--no-net', metainfo_file])
+endif
+
+# The model declarations (docs/design.md section 3): one file per supported model.
+install_data(files('models/babyface-pro.json'), install_dir : modelsdir)
+
+install_man('rme-control.1')

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=RME Control
+Comment=Manage an RME audio interface: sample rate, clock, routing and levels
+Exec=rme-control
+Icon=audio-card
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Settings;HardwareSettings;
+Keywords=RME;TotalMix;Babyface;Fireface;ALSA;mixer;
+StartupNotify=true
