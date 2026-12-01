@@ -1,7 +1,7 @@
 name: ci
 
-# meson test on every push to main or devel and every pull request, on Fedora 45 and Debian trixie.
-# No test needs a sound card.
+# meson test on every pull request and every push to main or devel, in the cells check-matrix names (Fedora 45 and
+# Debian trixie). No test needs a sound card. The packages are built and install-checked by release.yml.
 
 on:
   push:
@@ -13,22 +13,74 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A new push to a pull request cancels the run it supersedes. Every other run has a group of its own and is never
+  # cancelled; the run id keeps two pushes from replacing each other while one is queued.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  fedora:
-    name: meson test, Fedora 45
+  trigger-gate:
+    name: only this workflow runs on a pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Open-Mixer/.github/.github/actions/trigger-gate@openmixer-v1
+        with:
+          lint-workflow: ci.yml
+
+  # no Fedora release written into a job: the cells come from check-matrix (ruling D25)
+  fedora-cells:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/workflows
+      - uses: Open-Mixer/.github/.github/actions/fedora-cells@openmixer-v1
+
+  # the cells the build and the tests run: check-matrix's answer (the quick set while a release wave is open, the whole
+  # matrix declared here otherwise)
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      cells: ${{ steps.m.outputs.cells }}
+      count: ${{ steps.m.outputs.count }}
+    steps:
+      - id: m
+        uses: Open-Mixer/.github/.github/actions/check-matrix@openmixer-v1
+        with:
+          wave: ${{ vars.OMX_RELEASE_MATRIX }}
+          rpm-releases: '["45"]'
+          rpm-arches: '["x86_64"]'
+          deb-releases: '["trixie"]'
+          deb-arches: '["amd64"]'
+
+  test:
+    needs: checks
+    if: needs.checks.outputs.count != '0'
+    name: meson test (${{ matrix.cell.image }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    container:
-      image: fedora:45
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: ${{ fromJSON(needs.checks.outputs.cells) }}
+    container: ${{ matrix.cell.image }}
     steps:
       - name: Install the build dependencies
         run: |
-          dnf install -y -q --setopt=install_weak_deps=False \
-            git gcc meson ninja-build gettext desktop-file-utils appstream \
-            glib2-devel json-glib-devel alsa-lib-devel gtk4-devel libadwaita-devel
+          if command -v dnf >/dev/null; then
+            dnf install -y -q --setopt=install_weak_deps=False \
+              git gcc meson ninja-build gettext desktop-file-utils appstream \
+              glib2-devel json-glib-devel alsa-lib-devel gtk4-devel libadwaita-devel
+          else
+            apt-get update -q
+            apt-get install -y -q --no-install-recommends \
+              git ca-certificates gcc meson ninja-build gettext desktop-file-utils appstream pkgconf \
+              libglib2.0-dev libjson-glib-dev libasound2-dev libgtk-4-dev libadwaita-1-dev
+          fi
       - uses: actions/checkout@v4
       - name: Build and test
         run: |
@@ -37,23 +89,14 @@ jobs:
           meson compile -C build
           meson test -C build --print-errorlogs
 
-  debian:
-    name: meson test, Debian trixie
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    container:
-      image: debian:trixie
-    steps:
-      - name: Install the build dependencies
-        run: |
-          apt-get update -q
-          apt-get install -y -q --no-install-recommends \
-            git ca-certificates gcc meson ninja-build gettext desktop-file-utils appstream pkgconf \
-            libglib2.0-dev libjson-glib-dev libasound2-dev libgtk-4-dev libadwaita-1-dev
-      - uses: actions/checkout@v4
-      - name: Build and test
-        run: |
-          set -euo pipefail
-          meson setup build
-          meson compile -C build
-          meson test -C build --print-errorlogs
+  # the checks every OpenMixer repository runs on what it publishes: commit messages, private references, and no
+  # local copy of either (Open-Mixer/.github's public-sources-check)
+  public-sources:
+    uses: Open-Mixer/.github/.github/workflows/public-sources-check.yml@openmixer-v1
+
+  pr-fixes-issue:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: Open-Mixer/.github/.github/workflows/pr-fixes-issue.yml@openmixer-v1

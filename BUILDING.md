@@ -27,3 +27,7 @@ and `debian/changelog` to one version.
 
 `packaging/rme-control.spec` builds the RPM (`rpmbuild -ba` over `git archive` of a tag `v<version>`), and `debian/`
 builds the deb (`dpkg-buildpackage -us -uc`).
+
+`.github/workflows/release.yml` builds both through Open-Mixer/.github's shared release workflows in every cell
+(Fedora 45 x86_64 and aarch64, Debian trixie amd64 and arm64) and installs each in a clean container
+(`tests/package-check.sh`). A dispatched run builds and checks and publishes nothing; a tag `v<version>` publishes.
