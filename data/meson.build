@@ -26,4 +26,8 @@ endif
 # The model declarations (docs/design.md section 3): one file per supported model.
 install_data(files('models/babyface-pro.json'), install_dir : modelsdir)
 
+# The capability catalog (OpenMixer's node-capabilities spec, section 5c): the card's declared capabilities as an
+# omx.caps document, read by consumers from this installed path.
+install_data(files('capabilities/babyface-pro.json'), install_dir : capsdir)
+
 install_man('rme-control.1')
