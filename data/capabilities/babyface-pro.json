@@ -1,0 +1,219 @@
+{
+  "v": 1,
+  "model": "Babyface Pro",
+  "match": {
+    "driver": "USB-Audio",
+    "name": "Babyface Pro"
+  },
+  "inputs": {
+    "groups": [
+      {
+        "count": 2,
+        "connector": "xlr",
+        "label": "AN{n}",
+        "first": 1,
+        "controls": {
+          "phantom": {
+            "alias": "48V",
+            "alsa": {
+              "name": "Mic-AN{n} 48V"
+            }
+          },
+          "pad": {
+            "alias": "PAD",
+            "alsa": {
+              "name": "Mic-AN{n} PAD"
+            }
+          },
+          "gain": {
+            "min": 0,
+            "max": 65,
+            "step": 1,
+            "unit": "dB",
+            "alias": "Gain",
+            "default": {
+              "db": 32,
+              "provenance": "declared"
+            },
+            "alsa": {
+              "name": "Mic-AN{n} Gain",
+              "codec": {
+                "kind": "integer"
+              }
+            }
+          }
+        }
+      },
+      {
+        "count": 2,
+        "connector": "trs",
+        "label": "IN{n}",
+        "first": 3,
+        "controls": {
+          "gain": {
+            "min": 0,
+            "max": 18,
+            "step": 1,
+            "unit": "dB",
+            "alias": "Gain",
+            "default": {
+              "db": 0,
+              "provenance": "declared"
+            },
+            "alsa": {
+              "name": "Line-IN{n} Gain",
+              "codec": {
+                "kind": "integer"
+              }
+            }
+          },
+          "ref": {
+            "options": [
+              "-10dBV",
+              "+4dBu"
+            ],
+            "default": "+4dBu",
+            "alias": "Sens.",
+            "alsa": {
+              "name": "Line-IN{n} Sens."
+            }
+          }
+        }
+      },
+      {
+        "count": 2,
+        "connector": "spdif",
+        "label": "AS{n}",
+        "first": 1,
+        "presence": "unknown",
+        "pair": "outputs.2"
+      },
+      {
+        "count": {
+          "48000": 6,
+          "96000": 4
+        },
+        "connector": "adat",
+        "label": "ADAT{n}",
+        "first": 3,
+        "presence": "unknown",
+        "pair": "outputs.3"
+      }
+    ]
+  },
+  "outputs": {
+    "groups": [
+      {
+        "count": 2,
+        "connector": "xlr",
+        "label": "AN{n}",
+        "first": 1,
+        "controls": {
+          "trim": {
+            "min": -60,
+            "max": 6,
+            "unit": "dB",
+            "alias": "Main-Out",
+            "default": {
+              "db": 0,
+              "provenance": "declared"
+            },
+            "alsa": {
+              "name": "Main-Out AN{n}",
+              "codec": {
+                "kind": "linear",
+                "unity": 32768,
+                "max": 65536
+              }
+            }
+          }
+        }
+      },
+      {
+        "count": 2,
+        "connector": "trs",
+        "label": "PH{n}",
+        "first": 3,
+        "controls": {
+          "trim": {
+            "min": -60,
+            "max": 6,
+            "unit": "dB",
+            "alias": "Main-Out",
+            "default": {
+              "db": 0,
+              "provenance": "declared"
+            },
+            "alsa": {
+              "name": "Main-Out PH{n}",
+              "codec": {
+                "kind": "linear",
+                "unity": 32768,
+                "max": 65536
+              }
+            }
+          }
+        }
+      },
+      {
+        "count": 2,
+        "connector": "spdif",
+        "label": "AS{n}",
+        "first": 1,
+        "presence": "unknown",
+        "pair": "inputs.2",
+        "controls": {
+          "trim": {
+            "min": -60,
+            "max": 6,
+            "unit": "dB",
+            "alias": "Main-Out",
+            "default": {
+              "db": 0,
+              "provenance": "declared"
+            },
+            "alsa": {
+              "name": "Main-Out AS{n}",
+              "codec": {
+                "kind": "linear",
+                "unity": 32768,
+                "max": 65536
+              }
+            }
+          }
+        }
+      },
+      {
+        "count": {
+          "48000": 6,
+          "96000": 4
+        },
+        "connector": "adat",
+        "label": "ADAT{n}",
+        "first": 3,
+        "presence": "unknown",
+        "pair": "inputs.3",
+        "controls": {
+          "trim": {
+            "min": -60,
+            "max": 6,
+            "unit": "dB",
+            "alias": "Main-Out",
+            "default": {
+              "db": 0,
+              "provenance": "declared"
+            },
+            "alsa": {
+              "name": "Main-Out ADAT{n}",
+              "codec": {
+                "kind": "linear",
+                "unity": 32768,
+                "max": 65536
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

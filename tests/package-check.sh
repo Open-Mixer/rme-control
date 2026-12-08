@@ -7,7 +7,7 @@
 #   tests/package-check.sh <directory holding the .rpm or .deb files>
 #
 # installs rme-control with what it pulls in, then checks the installed application: every shared library it
-# links resolves, it answers --help without a display, its model declarations, desktop file, metainfo and manual
+# links resolves, it answers --help without a display, its model declarations and capability catalog, desktop file, metainfo and manual
 # page are where the build put them, and the desktop file and metainfo validate.
 set -eu
 dir=$(cd "$1" && pwd)
@@ -34,6 +34,7 @@ if ldd "$bin" | grep 'not found'; then fail "a library $bin links does not resol
 ldd "$bin" | grep -q 'libadwaita-1\.so' || fail "$bin does not link libadwaita"
 "$bin" --help | grep -q -e '--help' || fail "$bin --help printed no usage"
 [ -s /usr/share/rme-control/models/babyface-pro.json ] || fail "the Babyface Pro declaration is not installed"
+[ -s /usr/share/rme-control/capabilities/babyface-pro.json ] || fail "the Babyface Pro capability catalog is not installed"
 desktop-file-validate /usr/share/applications/org.openmixer.RmeControl.desktop
 appstreamcli validate --no-net /usr/share/metainfo/org.openmixer.RmeControl.metainfo.xml
 # the container images leave documentation out on install (dnf tsflags=nodocs, dpkg path-exclude): the package file's

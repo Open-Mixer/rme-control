@@ -9,6 +9,15 @@ test_model = executable('test_model',
   dependencies : [glib_dep, json_dep, m_dep])
 test('model', test_model, args : [meson.project_source_root() / 'data' / 'models' / 'babyface-pro.json'])
 
+# The capability catalog (data/capabilities) is held equal to the model declaration it restates.
+test_caps = executable('test_caps',
+  ['test_caps.c'] + model_sources,
+  include_directories : include_directories('../src'),
+  dependencies : [glib_dep, json_dep, m_dep])
+test('capabilities', test_caps, args : [
+  meson.project_source_root() / 'data' / 'capabilities' / 'babyface-pro.json',
+  meson.project_source_root() / 'data' / 'models' / 'babyface-pro.json'])
+
 # A model is a declaration, not code: no source names a model or an element.
 test('no-model-literals', find_program('no-model-literals.sh'),
   args : [meson.project_source_root() / 'src'])

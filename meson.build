@@ -19,6 +19,8 @@ prefix     = get_option('prefix')
 localedir  = prefix / get_option('localedir')
 modelsdir  = prefix / get_option('datadir') / meson.project_name() / 'models'
 
+capsdir    = prefix / get_option('datadir') / meson.project_name() / 'capabilities'
+
 config_args = [
   '-DAPP_ID="@0@"'.format(app_id),
   '-DGETTEXT_PACKAGE="@0@"'.format(gettext_package),

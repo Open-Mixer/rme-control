@@ -44,6 +44,12 @@ Each supported model is one JSON file in `data/models/`, installed to `$(datadir
 | `crosspoint`, `master` | the element name patterns: `{row}-{src}-{dst} Playback Volume` and `Main-Out {dst}` |
 | `clock`, `rate` | the element that names the clock source and the sample rate, when measured; absent means not offered |
 
+Each model also ships its capabilities catalog, `data/capabilities/<model>.json`, installed to
+`$(datadir)/rme-control/capabilities/`: the card's `omx.caps` document of OpenMixer's node-capabilities spec
+(section 5c; operator ruling 2026-12-07), which OpenMixer and other consumers read from the installed package and
+never copy. It restates the model's channel names, `Main-Out` element pattern and codec in the document's form and
+adds the ALSA control bindings, travels and defaults; `tests/test_caps.c` holds the two equal.
+
 The application has no model-specific code. A second model is a second file. A card that no declaration matches is
 listed by name with "not supported" and nothing is read from it or written to it.
 
