@@ -3,7 +3,7 @@
 Name:           rme-control
 # meson.build's project version is the same number (tests/version-agree.sh); a release tag is v<Version>.
 Version:        0.1.0
-Release:        1%{?dist}
+Release:        %{?omx_build}%{!?omx_build:1}%{?dist}
 Summary:        Manage an RME audio interface: sample rate, clock, routing and levels
 
 License:        GPL-3.0-or-later
