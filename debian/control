@@ -4,6 +4,7 @@ Priority: optional
 Maintainer: Pau Aliagas <linuxnow@gmail.com>
 Build-Depends: debhelper-compat (= 13),
  meson (>= 0.60),
+ python3,
  pkgconf,
  gettext,
  desktop-file-utils,

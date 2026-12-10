@@ -25,3 +25,10 @@ test('no-model-literals', find_program('no-model-literals.sh'),
 # meson.build, the spec and the debian changelog name one version.
 test('version-agree', find_program('version-agree.sh'),
   args : [meson.project_source_root(), meson.project_version()])
+
+# The WirePlumber drop-in generated from the catalog: its rules match the card's pro-audio nodes by name and carry the
+# catalog's sides as the nodes' omx.caps (tests/test-wireplumber-caps.py reads the generated file back).
+test('wireplumber-caps', find_program('python3'), args : [
+  meson.project_source_root() / 'tests' / 'test-wireplumber-caps.py',
+  meson.project_source_root() / 'tools' / 'gen-wireplumber-caps.py',
+  meson.project_source_root() / 'data' / 'capabilities' / 'babyface-pro.json'])

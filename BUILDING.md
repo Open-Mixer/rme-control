@@ -4,7 +4,7 @@
 
 | What | Fedora 44 | Debian trixie |
 |---|---|---|
-| compiler, build | `gcc meson ninja-build gettext` | `gcc meson ninja-build gettext` |
+| compiler, build | `gcc meson ninja-build gettext python3` | `gcc meson ninja-build gettext python3` |
 | GLib (>= 2.76), JSON | `glib2-devel json-glib-devel` | `libglib2.0-dev libjson-glib-dev` |
 | ALSA | `alsa-lib-devel` | `libasound2-dev` |
 | GTK 4 (>= 4.10), libadwaita (>= 1.4) | `gtk4-devel libadwaita-devel` | `libgtk-4-dev libadwaita-1-dev` |
