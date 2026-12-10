@@ -13,6 +13,7 @@ Source0:        %{name}-%{version}.tar.gz
 BuildRequires:  meson >= 0.60
 BuildRequires:  ninja-build
 BuildRequires:  gcc
+BuildRequires:  python3
 BuildRequires:  gettext
 BuildRequires:  desktop-file-utils
 BuildRequires:  appstream
@@ -49,6 +50,7 @@ declaration matches is listed and left alone.
 %{_datadir}/applications/org.openmixer.RmeControl.desktop
 %{_datadir}/metainfo/org.openmixer.RmeControl.metainfo.xml
 %{_datadir}/rme-control/
+%{_datadir}/wireplumber/wireplumber.conf.d/50-rme-control-babyface-pro.conf
 %{_mandir}/man1/rme-control.1*
 
 %changelog

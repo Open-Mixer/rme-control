@@ -20,6 +20,7 @@ localedir  = prefix / get_option('localedir')
 modelsdir  = prefix / get_option('datadir') / meson.project_name() / 'models'
 
 capsdir    = prefix / get_option('datadir') / meson.project_name() / 'capabilities'
+wpconfdir  = prefix / get_option('datadir') / 'wireplumber' / 'wireplumber.conf.d'
 
 config_args = [
   '-DAPP_ID="@0@"'.format(app_id),

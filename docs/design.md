@@ -50,6 +50,13 @@ Each model also ships its capabilities catalog, `data/capabilities/<model>.json`
 never copy. It restates the model's channel names, `Main-Out` element pattern and codec in the document's form and
 adds the ALSA control bindings, travels and defaults; `tests/test_caps.c` holds the two equal.
 
+The same catalog is also installed as a WirePlumber drop-in, `$(datadir)/wireplumber/wireplumber.conf.d/50-rme-control-<model>.conf`,
+GENERATED from it at build time by `tools/gen-wireplumber-caps.py` (never hand-written): one rule per direction, matching
+the card's `pro-audio` nodes by `node.name` (the catalog's `match.name` with its words joined by `_`, never the unit's
+serial), whose `update-props` sets `omx.caps` to the capture node's `inputs` side or the playback node's `outputs` side
+(node-capabilities spec section 5b). The console reads the property off the graph and holds no table of the card.
+`tests/test-wireplumber-caps.py` reads the generated rules back against the catalog and the rig's node names.
+
 The application has no model-specific code. A second model is a second file. A card that no declaration matches is
 listed by name with "not supported" and nothing is read from it or written to it.
 

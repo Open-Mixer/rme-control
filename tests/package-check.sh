@@ -35,6 +35,8 @@ ldd "$bin" | grep -q 'libadwaita-1\.so' || fail "$bin does not link libadwaita"
 "$bin" --help | grep -q -e '--help' || fail "$bin --help printed no usage"
 [ -s /usr/share/rme-control/models/babyface-pro.json ] || fail "the Babyface Pro declaration is not installed"
 [ -s /usr/share/rme-control/capabilities/babyface-pro.json ] || fail "the Babyface Pro capability catalog is not installed"
+[ -s /usr/share/wireplumber/wireplumber.conf.d/50-rme-control-babyface-pro.conf ] || fail "the Babyface Pro WirePlumber drop-in is not installed"
+grep -q "omx.caps" /usr/share/wireplumber/wireplumber.conf.d/50-rme-control-babyface-pro.conf || fail "the WirePlumber drop-in sets no omx.caps"
 desktop-file-validate /usr/share/applications/org.openmixer.RmeControl.desktop
 appstreamcli validate --no-net /usr/share/metainfo/org.openmixer.RmeControl.metainfo.xml
 # the container images leave documentation out on install (dnf tsflags=nodocs, dpkg path-exclude): the package file's
