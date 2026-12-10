@@ -18,9 +18,9 @@ On Linux an RME interface is driven by an ALSA driver that publishes its control
 Babyface Pro (USB, `snd-usb-audio` with its RME quirks) is the one model measured on the OpenMixer rig (2026-08-20):
 
 - the crosspoint matrix, one element per cell, named `<row>-<src>-<dst> Playback Volume`, linear, 32768 = unity
-  (0 dB), 65536 the ceiling (+6 dB); three input rows: `Mic` (AN1, AN2), `Line` (IN3, IN4, AS1, AS2, ADAT3 to ADAT8)
+  (0 dB), 65536 the ceiling (+6 dB); three input rows: `Mic` (AN1, AN2), `Line` (IN3, IN4, AS1, AS2, ADAT3 to ADAT10 at 48 kHz)
   and `PCM` (the twelve host playback channels, each named by its output); twelve outputs (AN1, AN2, PH3, PH4, AS1, AS2,
-  ADAT3 to ADAT8);
+  ADAT3 to ADAT10 at 48 kHz);
 - the per-output masters, `Main-Out <dst>`, on the same scale;
 - the device keeps a TotalMix state in flash and applies it on its own at power-up. Whether the ALSA controls cover all
   of it is not measured;
